@@ -24,6 +24,30 @@
           "value": "若距离集有限，整个约化幺半群的原子分解长度之间的相邻间隙就有统一上界。若距离集无限，则存在相邻分解长度之差任意大的元素。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero polynomial is excluded and the identity contributes no gaps. A zero fixed point count is allowed when admissible. Strictly increasing endpoints guarantee positive distances and allow the case of no intermediate natural numbers.",
+        "correspondence": {
+          "conclusion": "The set of positive natural differences between consecutive atomic lengths of the same nonunit is finite. This says equivalently that one natural number bounds all of the consecutive differences.",
+          "correspondence": "Admissible pairs model the full reduced monoid and Lean list products represent its factorizations. The gap predicate realizes both endpoints, excludes every interior natural length and records their ordered difference.",
+          "definitions": "The manuscript combines the paper's reduced pair model with the definition of the distance set from atomic factorization lengths. The Lean code uses finite coefficient support, admissibility, a binary atom test and list length.",
+          "hypotheses": "The coefficient function is nonzero, symmetric and natural valued on real exponents. The natural fixed point count is bounded by the constant coefficient and agrees with its parity. Both factors in the atom test must be admissible.",
+          "reviewer": "site-review-h2rzNvstIj4esLtkw5KWvJLajJQnsg9_bbzXfx6gWBA",
+          "scope": "The statement covers every nonempty reduced skeleton and is the last question of item four. The universal interval question and the preceding odd power family question are separate items of mathematical content.",
+          "source_statement": "Vega Coso's arXiv preprint, version two, page thirty-three, Section Seven item four, explicitly asks whether the set of distances is finite and records the question as open."
+        },
+        "dependencies": "Definition Two dot Four, Lemma Two dot Five, Theorem Two dot Six and Remark Two dot Seven establish the reduced pair model. The opening of Section Four and Proposition Four dot One provide the factorization framework. The formal statement imports Mathlib.",
+        "domains": "The polynomial coordinate has finite support on the additive group of real numbers and natural coefficients. The fixed point count, factor counts and differences are natural numbers.",
+        "evidence": {
+          "audit_sha256": "ba16ad4533fac861b0fbadf8da406727b7881d78b8b90126c0ab8b356439940f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "606fa443a5f3bbed1b42e1f0f828a08c2bb84dd8e36798d732faa026b789af2e"
+        },
+        "nonvacuity": "Proposition Four dot One guarantees atomic decompositions for nonunits. Theorem Four dot Fifteen gives an element with exactly two and three as its lengths, so the monoid contributes the distance one.",
+        "preparer": "site-publication-84d9073a25330d2f752d868b595ca05cf56429b0",
+        "reviewer": "site-review-h2rzNvstIj4esLtkw5KWvJLajJQnsg9_bbzXfx6gWBA",
+        "source_sha256": "59b076dabec466489482c32a19e515d83a7007845de70b4639a02dc30dffe0da",
+        "target_digest": "c12471f275dfa2499a7c405b3ef3549328945ab10ca65613b6ad04f10fc66ee4"
+      },
       "source": {
         "authors": [
           "Juan Antonio Vega Coso"
@@ -34,7 +58,7 @@
         "revision": "84d9073a25330d2f752d868b595ca05cf56429b0",
         "sha256": "59b076dabec466489482c32a19e515d83a7007845de70b4639a02dc30dffe0da"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c12471f275dfa2499a7c405b3ef3549328945ab10ca65613b6ad04f10fc66ee4"
     }
   }
