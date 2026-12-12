@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the full reduced multiplicative monoid of nonempty spectral duality skeletons. Its elements are pairs $(P,f)$, where $P=\\sum_{t\\in\\mathbb{R}}c_tX^t$ is a nonzero finitely supported formal sum with $c_t\\in\\mathbb{N}$ and $c_t=c_{-t}$ for every $t\\in\\mathbb{R}$.",
+      "id": "carrier",
+      "lean_fragment": "  let Skeleton := AddMonoidAlgebra ℕ ℝ × ℕ\n  let admissible (x : Skeleton) : Prop :=\n    x.1 ≠ 0 ∧\n      (∀ t : ℝ, x.1.coeff t = x.1.coeff (-t)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $f\\in\\mathbb{N}$ is the number of fixed points, with $f\\le c_0$ and $f\\equiv c_0\\pmod{2}$.",
+      "id": "fixed-points",
+      "lean_fragment": "      x.2 ≤ x.1.coeff 0 ∧\n      Nat.ModEq 2 x.2 (x.1.coeff 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product is $(P,f)(Q,g)=(PQ,fg)$, with convolution for $PQ$, and the identity is $(1,1)$.",
+      "id": "multiplication-and-unit",
+      "lean_fragment": "      ∀ y z : Skeleton, admissible y → admissible z → y * z = x → y = 1 ∨ z = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An atom is a nonidentity element whose every decomposition into two elements of $S^{\\sharp}$ has an identity factor.",
+      "id": "atoms",
+      "lean_fragment": "  let atom (x : Skeleton) : Prop :=\n    admissible x ∧ x ≠ 1 ∧\n      ∀ y z : Skeleton, admissible y → admissible z → y * z = x → y = 1 ∨ z = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathsf{L}(a)$ be the set of lengths of factorizations of a nonunit $a\\in S^{\\sharp}$ into atoms of $S^{\\sharp}$. Each length counts the factors with multiplicity.",
+      "id": "lengths",
+      "lean_fragment": "  let hasLength (x : Skeleton) (n : ℕ) : Prop :=\n    ∃ factors : List Skeleton,\n      (∀ a ∈ factors, atom a) ∧ factors.prod = x ∧ factors.length = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\Delta(S^{\\sharp})\n=\n\\{\\,n-m \\mid a\\in S^{\\sharp},\\ a\\ne 1_{S^{\\sharp}},\\\n m,n\\in\\mathsf{L}(a),\\ m<n,\\\n \\mathsf{L}(a)\\cap\\{k\\in\\mathbb{N}:m<k<n\\}=\\varnothing\\,\\}.\n$$",
+      "id": "consecutive-gaps",
+      "lean_fragment": "    ∃ (x : Skeleton) (m n : ℕ),\n      admissible x ∧ x ≠ 1 ∧\n        hasLength x m ∧ hasLength x n ∧ m < n ∧\n        (∀ k : ℕ, m < k → k < n → ¬ hasLength x k) ∧ d = n - m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\Delta(S^{\\sharp})$ finite? Equivalently, is there one natural number that bounds every such gap, uniformly over all nonunits and all consecutive lengths?",
+      "id": "global-finiteness",
+      "lean_fragment": "  Set.Finite {d : ℕ |\n    ∃ (x : Skeleton) (m n : ℕ),\n      admissible x ∧ x ≠ 1 ∧\n        hasLength x m ∧ hasLength x n ∧ m < n ∧\n        (∀ k : ℕ, m < k → k < n → ¬ hasLength x k) ∧ d = n - m}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b8f9b36584b9e83c6a404e9167a764390529d8d6",
+  "reading": {
+    "en": {
+      "contribution": "The target describes the admissible pairs and their atoms, counts repeated factors in each decomposition and asks for finiteness of the set of positive differences between consecutive lengths of the same element.",
+      "credit": "Juan Antonio Vega Coso proposes the question in the final question of item four in Section Seven of the second arXiv version. He identifies the reduced monoid and proves atomicity and bounds on the lengths of each element in the same paper.",
+      "motivation": "A length set records how many atoms can occur in a factorization of a given skeleton. This question asks whether neighboring lengths can be separated by arbitrarily large gaps across the reduced monoid.",
+      "statement": "Let $\\mathsf{L}(a)$ be the set of lengths of factorizations of a nonunit $a\\in S^{\\sharp}$ into atoms of $S^{\\sharp}$. Each length counts the factors with multiplicity. The delta set of the monoid consists of the positive differences between consecutive entries of the same length set. In symbols,\n$$\n\\Delta(S^{\\sharp})\n=\n\\{\\,n-m \\mid a\\in S^{\\sharp},\\ a\\ne 1_{S^{\\sharp}},\\\n m,n\\in\\mathsf{L}(a),\\ m<n,\\\n \\mathsf{L}(a)\\cap\\{k\\in\\mathbb{N}:m<k<n\\}=\\varnothing\\,\\}.\n$$\nIs $\\Delta(S^{\\sharp})$ finite? Equivalently, is there one natural number that bounds every such gap, uniformly over all nonunits and all consecutive lengths?",
+      "title": "Finiteness of the Delta Set of the Reduced Skeleton Monoid"
+    },
+    "zh": {
+      "contribution": "形式化目标刻画合格二元组及其原子，按重数统计因子个数，询问同一个非单位元的相邻分解长度的所有正差合在一起是否构成有限集。",
+      "credit": "胡安·安东尼奥·维加·科索在预印本第二版第七节第四项末尾提出这个问题。他在同一论文中识别了约化幺半群，并证明了原子性和每个元素各自的分解长度上界。",
+      "motivation": "长度集记录给定骨架的原子分解可以含有多少个因子。原题询问遍及整个约化幺半群时，同一个元素的相邻分解长度之间能否有任意大的差。",
+      "statement": "对 $S^{\\sharp}$ 中的非单位元 $a$，记 $\\mathsf{L}(a)$ 为 $a$ 在 $S^{\\sharp}$ 中的原子分解长度集，因子个数按重数计算。幺半群的距离集由同一个长度集中相邻两项的正差组成，即\n$$\n\\Delta(S^{\\sharp})\n=\n\\{\\,n-m \\mid a\\in S^{\\sharp},\\ a\\ne 1_{S^{\\sharp}},\\\n m,n\\in\\mathsf{L}(a),\\ m<n,\\\n \\mathsf{L}(a)\\cap\\{k\\in\\mathbb{N}:m<k<n\\}=\\varnothing\\,\\}.\n$$\n问 $\\Delta(S^{\\sharp})$ 是否有限。等价地，是否存在同一个自然数，对所有非单位元的每一对相邻分解长度之差都给出上界？",
+      "title": "约化骨架幺半群的距离集是否有限"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-010611-1B9A-FiniteDeltaSetOfTheReducedSkeletonMonoid",
+  "review_scope": {
+    "boundary_cases": "A vanishing coefficient sum is excluded. A zero fixed point count is allowed when the coefficient at zero is even. The empty list has identity product, and the identity and singleton length sets contribute no consecutive gaps.",
+    "correspondence": {
+      "conclusion": "The set of positive consecutive differences taken over the whole monoid is finite. Since these differences are natural numbers, this is equivalent to a single upper bound valid for every such gap.",
+      "correspondence": "The additive monoid algebra supplies convolution and coefficient lookup. The product with the naturals multiplies the fixed point counts. Admissibility selects the reduced carrier, and a list realizes a length exactly when its entries are atoms and its product is the specified element.",
+      "definitions": "The reduced carrier consists of nonzero symmetric finitely supported natural coefficient sums on real exponents, paired with admissible natural fixed point counts. Atoms use all carrier elements as candidate factors. Length is the number of atomic factors, counted with multiplicity.",
+      "hypotheses": "All coefficients and fixed point counts are natural. Symmetry holds at every real exponent, and the fixed point count is at most the coefficient at zero and has the same parity. The gap uses two attained lengths of one nonidentity element, ordered strictly, with every attained intermediate length excluded.",
+      "reviewer": "site-review-TUwNKaXsTVyi6aDudMIV1L_Whs0TLJMtUgtbd9xCEzs",
+      "scope": "The carrier includes every allowed fixed point count and every real exponent. The two interval questions in the same item and the elasticity question for the one fixed point submonoid have separate statements and registrations.",
+      "source_statement": "Juan Antonio Vega Coso asks whether the set of distances is finite in the final question of Section Seven, item four, page thirty-three of the second arXiv version. Section Four identifies the monoid in that question as the reduced multiplicative monoid."
+    },
+    "dependencies": "Definition Two dot Four, Lemma Two dot Five, Theorem Two dot Six and Remark Two dot Seven identify the reduced carrier, its closed product and its unit. Section Four gives atomhood and length, and Proposition Four dot One and Theorem Four dot Fifteen supply context. The Lean target imports Mathlib.",
+    "domains": "The coefficients, fixed point counts, lengths and distances lie in the natural numbers including zero. Exponents range over the full additive group of real numbers. Candidate factors are from the same admissible carrier as the factorized element.",
+    "nonvacuity": "Theorem Four dot Fifteen gives an element with exactly the lengths two and three, so the distance set contains one. Proposition Four dot One supplies factorizations for every nonunit and bounds the lengths of each element.",
+    "preparer": "site-publication-b8f9b36584b9e83c6a404e9167a764390529d8d6",
+    "reviewer": "site-review-TUwNKaXsTVyi6aDudMIV1L_Whs0TLJMtUgtbd9xCEzs",
+    "source_sha256": "59dbf112e88a528e2b70d6252273a3609eb89c68302cc200a973a73bcc44189c",
+    "target_digest": "1108ab13f2b097b144ffd32fa542af3b8dffaff8d86c600f85490556a3ab829e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Juan Antonio Vega Coso"
+    ],
+    "locator": "Section Seven, item four, final question about the set of distances, page thirty-three.",
+    "path": "README.md",
+    "prior_credit": "Juan Antonio Vega Coso identifies the reduced monoid and proves atomicity and a bound on the lengths of each element. He poses the uniform question about distances between consecutive lengths in the open problems section.",
+    "revision": "b8f9b36584b9e83c6a404e9167a764390529d8d6",
+    "sha256": "59dbf112e88a528e2b70d6252273a3609eb89c68302cc200a973a73bcc44189c"
+  },
+  "source_digest": "59dbf112e88a528e2b70d6252273a3609eb89c68302cc200a973a73bcc44189c",
+  "sources": {
+    "README.md": {
+      "sha256": "59dbf112e88a528e2b70d6252273a3609eb89c68302cc200a973a73bcc44189c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Skeleton := AddMonoidAlgebra ℕ ℝ × ℕ\n  let admissible (x : Skeleton) : Prop :=\n    x.1 ≠ 0 ∧\n      (∀ t : ℝ, x.1.coeff t = x.1.coeff (-t)) ∧\n      x.2 ≤ x.1.coeff 0 ∧\n      Nat.ModEq 2 x.2 (x.1.coeff 0)\n  let atom (x : Skeleton) : Prop :=\n    admissible x ∧ x ≠ 1 ∧\n      ∀ y z : Skeleton, admissible y → admissible z → y * z = x → y = 1 ∨ z = 1\n  let hasLength (x : Skeleton) (n : ℕ) : Prop :=\n    ∃ factors : List Skeleton,\n      (∀ a ∈ factors, atom a) ∧ factors.prod = x ∧ factors.length = n\n  Set.Finite {d : ℕ |\n    ∃ (x : Skeleton) (m n : ℕ),\n      admissible x ∧ x ≠ 1 ∧\n        hasLength x m ∧ hasLength x n ∧ m < n ∧\n        (∀ k : ℕ, m < k → k < n → ¬ hasLength x k) ∧ d = n - m}\n",
+    "state": "preparing",
+    "target_digest": "1108ab13f2b097b144ffd32fa542af3b8dffaff8d86c600f85490556a3ab829e"
+  },
+  "target_id": "proposition"
+}

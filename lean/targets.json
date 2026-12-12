@@ -24,6 +24,30 @@
           "value": "若距离集有限，整个约化幺半群的原子分解长度之间的相邻间隙就有统一上界。若距离集无限，则存在相邻分解长度之差任意大的元素。"
         }
       },
+      "review": {
+        "boundary_cases": "A vanishing coefficient sum is excluded. A zero fixed point count is allowed when the coefficient at zero is even. The empty list has identity product, and the identity and singleton length sets contribute no consecutive gaps.",
+        "correspondence": {
+          "conclusion": "The set of positive consecutive differences taken over the whole monoid is finite. Since these differences are natural numbers, this is equivalent to a single upper bound valid for every such gap.",
+          "correspondence": "The additive monoid algebra supplies convolution and coefficient lookup. The product with the naturals multiplies the fixed point counts. Admissibility selects the reduced carrier, and a list realizes a length exactly when its entries are atoms and its product is the specified element.",
+          "definitions": "The reduced carrier consists of nonzero symmetric finitely supported natural coefficient sums on real exponents, paired with admissible natural fixed point counts. Atoms use all carrier elements as candidate factors. Length is the number of atomic factors, counted with multiplicity.",
+          "hypotheses": "All coefficients and fixed point counts are natural. Symmetry holds at every real exponent, and the fixed point count is at most the coefficient at zero and has the same parity. The gap uses two attained lengths of one nonidentity element, ordered strictly, with every attained intermediate length excluded.",
+          "reviewer": "site-review-TUwNKaXsTVyi6aDudMIV1L_Whs0TLJMtUgtbd9xCEzs",
+          "scope": "The carrier includes every allowed fixed point count and every real exponent. The two interval questions in the same item and the elasticity question for the one fixed point submonoid have separate statements and registrations.",
+          "source_statement": "Juan Antonio Vega Coso asks whether the set of distances is finite in the final question of Section Seven, item four, page thirty-three of the second arXiv version. Section Four identifies the monoid in that question as the reduced multiplicative monoid."
+        },
+        "dependencies": "Definition Two dot Four, Lemma Two dot Five, Theorem Two dot Six and Remark Two dot Seven identify the reduced carrier, its closed product and its unit. Section Four gives atomhood and length, and Proposition Four dot One and Theorem Four dot Fifteen supply context. The Lean target imports Mathlib.",
+        "domains": "The coefficients, fixed point counts, lengths and distances lie in the natural numbers including zero. Exponents range over the full additive group of real numbers. Candidate factors are from the same admissible carrier as the factorized element.",
+        "evidence": {
+          "audit_sha256": "948262211d64994478882b4f1f1a0dcc1b943e4d6ce5d47acd5bffb4ab784095",
+          "owner_pull_request": 2,
+          "proposal_sha256": "542c1ac2f21c152fc74376b908865895278b5ed9ad64ae4ba1b7a49994d0785b"
+        },
+        "nonvacuity": "Theorem Four dot Fifteen gives an element with exactly the lengths two and three, so the distance set contains one. Proposition Four dot One supplies factorizations for every nonunit and bounds the lengths of each element.",
+        "preparer": "site-publication-b8f9b36584b9e83c6a404e9167a764390529d8d6",
+        "reviewer": "site-review-TUwNKaXsTVyi6aDudMIV1L_Whs0TLJMtUgtbd9xCEzs",
+        "source_sha256": "59dbf112e88a528e2b70d6252273a3609eb89c68302cc200a973a73bcc44189c",
+        "target_digest": "1108ab13f2b097b144ffd32fa542af3b8dffaff8d86c600f85490556a3ab829e"
+      },
       "source": {
         "authors": [
           "Juan Antonio Vega Coso"
@@ -34,7 +58,7 @@
         "revision": "b8f9b36584b9e83c6a404e9167a764390529d8d6",
         "sha256": "59dbf112e88a528e2b70d6252273a3609eb89c68302cc200a973a73bcc44189c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1108ab13f2b097b144ffd32fa542af3b8dffaff8d86c600f85490556a3ab829e"
     }
   }
