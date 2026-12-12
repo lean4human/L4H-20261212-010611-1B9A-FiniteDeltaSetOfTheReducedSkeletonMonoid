@@ -31,11 +31,11 @@
         "locator": "Section Seven, item four, final question about the set of distances, page thirty-three.",
         "path": "README.md",
         "prior_credit": "Juan Antonio Vega Coso identifies the reduced monoid and proves atomicity and a bound on the lengths of each element. He poses the uniform question about distances between consecutive lengths in the open problems section.",
-        "revision": "84d9073a25330d2f752d868b595ca05cf56429b0",
-        "sha256": "59b076dabec466489482c32a19e515d83a7007845de70b4639a02dc30dffe0da"
+        "revision": "b8f9b36584b9e83c6a404e9167a764390529d8d6",
+        "sha256": "59dbf112e88a528e2b70d6252273a3609eb89c68302cc200a973a73bcc44189c"
       },
       "state": "preparing",
-      "target_digest": "c12471f275dfa2499a7c405b3ef3549328945ab10ca65613b6ad04f10fc66ee4"
+      "target_digest": "1108ab13f2b097b144ffd32fa542af3b8dffaff8d86c600f85490556a3ab829e"
     }
   }
 }
