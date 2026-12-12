@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero sum represents the empty skeleton and is excluded. Exponent zero and vanishing individual coefficients are allowed.",
+      "clause": "carrier",
+      "conclusion": "The carrier and its symmetry clause express nonempty skeleton data after passing to classes modulo degree units.",
+      "definitions": "An element of the additive monoid algebra is a finitely supported function from the real exponents to the natural coefficients.",
+      "dependencies": "The paper introduces the symmetric sums in Section One and identifies nonempty skeleton classes by Theorem Two dot Six. Lean uses the Mathlib additive monoid algebra.",
+      "hypotheses": "The first component must be nonzero and its coefficients at opposite exponents must agree. The fixed point conditions are accounted for in the next clause.",
+      "nonvacuity": "The constant sum one with fixed point count one is admissible. The constant sum two with fixed point count zero gives a different admissible pair.",
+      "quantifiers": "The symmetry equation ranges over every real exponent. Coefficient support is finite by construction of the additive monoid algebra.",
+      "scope_and_credit": "Vega Coso identifies the carrier for arbitrary real exponents and finite support. The distance question uses the resulting full multiplicative monoid.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero fixed points are permitted when the zero coefficient is even. If that coefficient is zero, the count has to be zero.",
+      "clause": "fixed-points",
+      "conclusion": "These conditions identify exactly the possible fixed point counts for the prescribed symmetric sum. Half the difference counts zero-ratio orbits.",
+      "definitions": "The second coordinate counts fixed points. The coefficient at exponent zero also counts two sites for each zero-ratio orbit.",
+      "dependencies": "The zero coefficient formula before Definition Two dot Four explains both restrictions. The Lean code uses the zero coefficient and natural number modular equality.",
+      "hypotheses": "The count may not exceed the coefficient at exponent zero. The two quantities must agree modulo two.",
+      "nonvacuity": "The constant sum two permits both zero fixed points and two fixed points, giving two different admissible skeletons.",
+      "quantifiers": "Each candidate pair has a natural fixed point count. The inequality and congruence are imposed on every admissible pair.",
+      "scope_and_credit": "Both restrictions come from Vega Coso's interpretation of fixed points and zero-ratio orbits. The scope includes every admissible fixed point count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity has constant formal sum one and fixed point count one. A zero fixed point count is preserved when multiplied by any count.",
+      "clause": "multiplication-and-unit",
+      "conclusion": "The exact product equality and the identity in the Lean test refer to the componentwise multiplicative structure of the prescribed monoid.",
+      "definitions": "The first coordinates multiply by convolution of natural coefficients on the additive group of real exponents. The second coordinates multiply as natural numbers.",
+      "dependencies": "Lemma Two dot Five gives closure and Remark Two dot Seven identifies the units. Mathlib supplies multiplication and identity in the algebra and product type.",
+      "hypotheses": "The atom test requires both factors to be admissible. Closure of the product and inclusion of the identity are supplied by the reduced carrier description.",
+      "nonvacuity": "Multiplication by the identity returns each admissible pair. The paper also gives distinct pairs that become equal after multiplying by a pair with zero fixed points.",
+      "quantifiers": "Pair multiplication applies to every two admissible pairs, including pairs whose fixed point count is zero.",
+      "scope_and_credit": "The componentwise structure is Vega Coso's. The full reduced monoid includes the noncancellative cases described in his Theorem Three dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is excluded from atomhood. Admissible factors of fixed point count zero are included in the decomposition test.",
+      "clause": "atoms",
+      "conclusion": "The disjunction forces at least one identity factor in each decomposition, which expresses irreducibility in this reduced monoid.",
+      "definitions": "An atom is an admissible nonidentity element that cannot be a product of two admissible nonidentity elements.",
+      "dependencies": "The definition at the start of Section Four uses irreducibility up to units. Remark Two dot Seven explains why the reduced unit is the identity.",
+      "hypotheses": "The candidate itself is admissible and differs from the identity, and both factors in the test belong to the same carrier.",
+      "nonvacuity": "The paper's single-orbit skeleton has two sites. Two nonunit factors would have at least two sites each and their product would have at least four.",
+      "quantifiers": "Every ordered pair of admissible factors whose product is the candidate is subject to the test for an identity factor.",
+      "scope_and_credit": "The test uses the ambient reduced monoid of the paper. It covers every admissible pair of possible divisors in that monoid.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list has identity product and cannot witness the length of a nonidentity element. Permuting a list preserves its product and length.",
+      "clause": "lengths",
+      "conclusion": "The definition realizes exactly the lengths of atomic factorizations, with repeated factors included in the count.",
+      "definitions": "A list realizes a length when its product is the specified element and its number of entries equals that length.",
+      "dependencies": "Section Four uses the reduced degree quotient, and Section Four dot One defines length as the number of irreducible factors. Lean uses Mathlib lists.",
+      "hypotheses": "All list entries satisfy atomhood in the full reduced carrier. The product must equal the chosen element as a pair.",
+      "nonvacuity": "Proposition Four dot One gives at least one atomic factorization for every nonunit. Theorem Four dot Fifteen supplies an element with two lengths.",
+      "quantifiers": "For a given element and proposed natural length, there must exist a list of factors. Every entry in that list must be an atom.",
+      "scope_and_credit": "The definition measures the length in Vega Coso's sense. Reordering representatives does not affect existence or the recorded length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal lengths, reversed endpoints and pairs separated by a third attainable length do not contribute. A singleton length set has no gap.",
+      "clause": "consecutive-gaps",
+      "conclusion": "The witnessed distance is the upper length minus the lower one. Strict ordering ensures that this natural difference is positive.",
+      "definitions": "Consecutive lengths in the length set are two ordered attained lengths with no attained length strictly between them.",
+      "dependencies": "The final question of Section Seven uses the distance terminology of non-unique factorization. The Lean predicate expands it using the length test and natural order.",
+      "hypotheses": "Both lengths must be realized for the same element and the lower one must be strictly smaller. The intervening natural numbers fail the length predicate.",
+      "nonvacuity": "Theorem Four dot Fifteen gives precisely lengths two and three for one element. They contribute the distance one.",
+      "quantifiers": "Each gap has one admissible nonunit and two attained natural lengths as witnesses. Every strictly intermediate natural length is checked.",
+      "scope_and_credit": "The question is posed by Vega Coso for this monoid. The monograph cited as reference ten supplies the general factorization terminology.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finiteness formulation covers an empty distance set as well. That set would admit zero as a uniform gap bound.",
+      "clause": "global-finiteness",
+      "conclusion": "Finiteness is the affirmative proposition. A finite natural set has an upper bound, and every bounded subset of the natural numbers is finite.",
+      "definitions": "The distance set is the union of the sets of positive consecutive gaps over the length sets of all nonidentity elements.",
+      "dependencies": "The conclusion uses Mathlib set finiteness and natural numbers. Theorem Four dot Eighteen gives extreme lengths for a family and supplies no control of the intermediate lengths.",
+      "hypotheses": "The target asks for a global property of the full reduced monoid. It imposes no common upper bound on element size or support.",
+      "nonvacuity": "The distance one occurs by Theorem Four dot Fifteen. Each individual length set is bounded by Proposition Four dot One, while the common bound is exactly the question.",
+      "quantifiers": "The set collects the witnesses from every admissible nonunit. Finiteness quantifies over that one set, independently of the choice of element.",
+      "scope_and_credit": "This is the affirmative form of the author's final question in Section Seven, item four. The neighboring questions ask for interval properties and have separate scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "542c1ac2f21c152fc74376b908865895278b5ed9ad64ae4ba1b7a49994d0785b",
+  "repository": "lean4human/L4H-20261212-010611-1B9A-FiniteDeltaSetOfTheReducedSkeletonMonoid",
+  "reviewer_operation": "site-review-TUwNKaXsTVyi6aDudMIV1L_Whs0TLJMtUgtbd9xCEzs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Seven, item four asks explicitly whether the set of distances is finite. The frozen text expands the standard distance convention into the positive differences of consecutive lengths for one element, and then ranges over every nonunit in the reduced multiplicative monoid used in Section Four. Every membership condition corresponds to one part of the Lean predicate, including the exclusion of all intermediate lengths. Definition Two dot Four and Remark Two dot Seven justify the carrier and unit. The finite set expresses the affirmative proposition of the final question. The same item separately asks for intervals in a specified power family and throughout the monoid.",
+  "source_digest": "59dbf112e88a528e2b70d6252273a3609eb89c68302cc200a973a73bcc44189c",
+  "target_id": "proposition"
+}
