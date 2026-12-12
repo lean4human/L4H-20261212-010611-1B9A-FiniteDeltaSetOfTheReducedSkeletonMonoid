@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero polynomial is excluded. A nonzero constant polynomial and symmetric support at arbitrary real exponents are allowed.",
+      "clause": "carrier",
+      "conclusion": "The first component has exactly the coefficient support and symmetry required for a nonempty reduced skeleton in the manuscript.",
+      "definitions": "The additive monoid algebra represents finitely supported functions on the additive group of real numbers with natural number coefficients.",
+      "dependencies": "The carrier uses Mathlib's additive monoid algebra. The paper specifies the encoding in Section Two and identifies it with nonempty skeleton classes in Theorem Two dot Six.",
+      "hypotheses": "The coefficient function must be nonzero and invariant under reversal of its real exponent. The fixed point tests are part of the same admissibility predicate.",
+      "nonvacuity": "A constant polynomial with coefficient one and fixed point count one witnesses admissibility, and the paper gives examples with nonconstant support.",
+      "quantifiers": "Every tested skeleton is a pair, and the symmetry test ranges over every real exponent.",
+      "scope_and_credit": "Vega Coso describes all nonempty skeletons, including those with zero fixed points and those with incommensurable real exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vanishing constant coefficient forces zero fixed points. Equality is allowed and gives zero two point orbits of ratio zero.",
+      "clause": "fixed-points",
+      "conclusion": "The inequality and congruence in the manuscript appear together in Lean's admissibility test with the displayed orientation of the inequality.",
+      "definitions": "The second coordinate is the fixed point count. The difference from the constant coefficient is twice the number of zero ratio two point orbits.",
+      "dependencies": "Definition Two dot Four supplies the two conditions, and the surjectivity in Theorem Two dot Six realizes every allowed count in a skeleton.",
+      "hypotheses": "The count is at most the constant coefficient and has the same parity. Both conditions are required and come after symmetry and nonzero support.",
+      "nonvacuity": "The single symmetric orbit with nonzero ratio has zero fixed points. A one point skeleton has one fixed point and constant coefficient one.",
+      "quantifiers": "For every admissible pair, both restrictions compare its own natural number of fixed points with the coefficient at real exponent zero.",
+      "scope_and_credit": "The admissibility conditions are Vega Coso's. All allowed fixed point counts remain in the scope of the final open question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The polynomial component of the identity is supported at exponent zero with coefficient one. Multiplication allows a zero fixed point count.",
+      "clause": "multiplication-and-unit",
+      "conclusion": "The equality in the atom test uses the reduced skeleton product and compares factors with the identity pair specified in the manuscript.",
+      "definitions": "In the product type, multiplication is convolution in the real exponent algebra and natural number multiplication in the fixed point coordinate.",
+      "dependencies": "Lemma Two dot Five gives closure, Theorem Two dot Six gives the product law and Remark Two dot Seven identifies the reduced unit.",
+      "hypotheses": "The atom test guards both factors by admissibility. The paper's closure lemma shows that their product also has all the admissibility properties.",
+      "nonvacuity": "The identity is admissible and the paper's orbit examples give admissible nonidentity factors, so this product acts on a genuine monoid.",
+      "quantifiers": "Componentwise multiplication applies to each pair of admissible factors, and the same identity is used for every such factor.",
+      "scope_and_credit": "The product and reduction by units are due to Vega Coso. The degree coordinate is absorbed by reduction and is absent from the pair model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is excluded before considering decompositions. A decomposition with one identity factor passes the test as it should.",
+      "clause": "atoms",
+      "conclusion": "The result of the atom predicate is the manuscript's condition that each binary decomposition has at least one identity factor.",
+      "definitions": "Irreducibility in the reduced monoid is precisely the binary factor test stated by Vega Coso at the opening of Section Four.",
+      "dependencies": "This step uses the reduced identity from Remark Two dot Seven and the irreducibility convention at the start of Section Four.",
+      "hypotheses": "The candidate and both tested factors satisfy the same admissibility predicate. Neither cancellation nor primality is a hypothesis.",
+      "nonvacuity": "Proposition Four dot Three supplies explicit irreducibles, including a skeleton with a single orbit and those with prime site count.",
+      "quantifiers": "For each admissible nonidentity element, every pair of admissible factors with that element as product must contain an identity.",
+      "scope_and_credit": "Vega Coso defines the atoms for this entire reduced monoid. Testing factors in the ambient product with admissibility guards gives that same scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list multiplies to the identity, so it cannot witness length zero for a nonunit. Repeated atoms contribute once for each occurrence.",
+      "clause": "lengths",
+      "conclusion": "The existential list condition represents precisely the set of possible atomic factorization lengths, regardless of how many lists realize one length.",
+      "definitions": "List product represents multiplication of all factors. List length counts every occurrence, and reordering preserves both quantities in this commutative monoid.",
+      "dependencies": "The use of lists relies on the commutative product of the monoid and the paper's convention on reordering factors from Section Four.",
+      "hypotheses": "All list entries are atoms and their product is the given element. The final comprehension uses this predicate only on admissible nonidentity elements.",
+      "nonvacuity": "Proposition Four dot One gives every nonunit an atomic factorization and bounds its lengths in terms of its number of sites.",
+      "quantifiers": "For each candidate natural number, membership in the length set means there exists a list of exactly that many atoms with product equal to the same element.",
+      "scope_and_credit": "The manuscript follows Vega Coso's convention that length counts irreducible factors, with multiplicity and without an order requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal lengths cannot contribute. Adjacent natural numbers have no interior candidates, and a singleton length set contributes no distances.",
+      "clause": "consecutive-gaps",
+      "conclusion": "The represented distance is the larger length minus the smaller. Strict ordering makes the difference positive and natural subtraction exact.",
+      "definitions": "Consecutiveness refers to realized lengths. The universal exclusion of intermediate lengths is equivalent to the empty intersection in the displayed set.",
+      "dependencies": "This clause uses the length definition in Section Four and the conventional set of distances named in the final question of Section Seven, item four.",
+      "hypotheses": "Both endpoints are realized by the same element and are strictly ordered. Intermediate natural numbers are forbidden only when strictly between the endpoints.",
+      "nonvacuity": "Theorem Four dot Fifteen gives a skeleton with the length set consisting of two and three, so the difference one occurs in the full monoid.",
+      "quantifiers": "A natural gap has a witness consisting of one admissible nonidentity element and two realized lengths. Every natural number strictly between the endpoints is tested.",
+      "scope_and_credit": "Vega Coso asks about distances throughout the original full monoid. The same element constraint excludes gaps assembled from lengths of different skeletons.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite set with no members would admit zero as a bound. The known difference one shows that this particular set has a member.",
+      "clause": "global-finiteness",
+      "conclusion": "The proposition is the affirmative finiteness assertion of the final question. Its negation would say that consecutive length gaps are arbitrarily large.",
+      "definitions": "A finite subset of natural numbers has an upper bound, and a set bounded by one natural number is contained in a finite initial segment.",
+      "dependencies": "The equivalence with one bound uses only the order and finiteness of initial segments of the natural numbers. The Lean target uses direct set finiteness.",
+      "hypotheses": "There is no outside restriction on fixed point count, exponents or a chosen family of elements. The only witnesses are those from the preceding gap test.",
+      "nonvacuity": "Each length set is finite by Proposition Four dot One, while the target asks for a bound shared by the contributions of all elements.",
+      "quantifiers": "The target concerns the single set of natural differences witnessed across all admissible nonidentity elements and all consecutive length pairs.",
+      "scope_and_credit": "The final question in Section Seven, item four, is attributed to Vega Coso as open in version two. The adjoining interval questions have their own assertions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "606fa443a5f3bbed1b42e1f0f828a08c2bb84dd8e36798d732faa026b789af2e",
+  "repository": "lean4human/L4H-20261212-010611-1B9A-FiniteDeltaSetOfTheReducedSkeletonMonoid",
+  "reviewer_operation": "site-review-h2rzNvstIj4esLtkw5KWvJLajJQnsg9_bbzXfx6gWBA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last question in Section Seven item four on page thirty-three asks for finiteness of the entire reduced monoid's set of distances. These clauses cover the pair carrier, both fixed point restrictions, multiplication and identity, atom test, multiset length, consecutive positive difference and global finiteness. The uniform bound sentence is equivalent by finiteness of natural number initial segments. The odd power and general interval questions precede this question and specify distinct assertions.",
+  "source_digest": "59b076dabec466489482c32a19e515d83a7007845de70b4639a02dc30dffe0da",
+  "target_id": "proposition"
+}
